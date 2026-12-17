@@ -191,6 +191,14 @@ def create_app():
     def method():
         return send_from_directory(app.static_folder, 'method.html')
 
+    @app.get('/rate-a-manager')
+    def rate_guide():
+        return send_from_directory(app.static_folder, 'rate-a-manager.html')
+
+    @app.get('/self-assessment')
+    def self_assessment_guide():
+        return send_from_directory(app.static_folder, 'self-assessment.html')
+
     # ---------- SPA ----------
     @app.get('/')
     def index():

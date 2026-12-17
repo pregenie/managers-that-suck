@@ -40,9 +40,23 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(response.mimetype, 'application/xml')
         root = ET.fromstring(response.data)
         urls = [x.text for x in root.findall('{*}url/{*}loc')]
-        self.assertEqual(urls, ['https://managersthatsuck.com/', 'https://managersthatsuck.com/method'])
+        self.assertEqual(urls, [self.host + path for path in
+                                ('/', '/method', '/rate-a-manager', '/self-assessment')])
         with self.client.head('/sitemap.xml', base_url=self.host) as head:
             self.assertEqual(head.status_code, 200)
+
+    def test_assessment_guides_have_direct_links_and_correct_actions(self):
+        with self.client.get('/', base_url=self.host) as home:
+            self.assertIn('Search manager reviews', home.text.split('<template')[0])
+            for path, action in [('/rate-a-manager', '/#/assess'),
+                                 ('/self-assessment', '/#/assess?self=1')]:
+                self.assertIn(f'href="{path}"', home.text.split('<template')[0])
+                with self.client.get(path, base_url=self.host) as guide:
+                    self.assertEqual(guide.status_code, 200)
+                    self.assertEqual(guide.text.count('<h1>'), 1)
+                    self.assertIn(f'href="{action}"', guide.text)
+                    self.assertIn(f'rel="canonical" href="{self.host}{path}"', guide.text)
+                    self.assertNotIn('noindex', guide.headers.get('X-Robots-Tag', ''))
 
     def test_public_verification(self):
         key = '2b5ce27b085dd60de0a28b56d1748385'

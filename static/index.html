@@ -44,7 +44,12 @@
   ]
 }
 </script>
-<title>Managers That Suck — search any manager. See the data. Watch them improve.</title>
+<title>Manager Reviews and 360 Feedback | Managers That Suck</title>
+<meta name="description" content="Search manager reviews by name or company. Compare feedback on specific behaviors and follow a manager’s improvement over time.">
+<meta property="og:title" content="Manager Reviews and 360 Feedback | Managers That Suck">
+<meta property="og:description" content="Search manager reviews by name or company. Compare feedback on specific behaviors and follow a manager’s improvement over time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://managersthatsuck.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -408,9 +413,18 @@ footer{border-top:1.5px solid var(--line);margin-top:40px;background:var(--card)
   </div>
 </div>
 
-<main id="app"></main>
+<main id="app">
+  <section class="hero">
+    <div class="hero-in">
+      <h1>Is your <span class="u-red">next boss</span> on file? <span class="u-green">Search them.</span></h1>
+      <p class="sub">Search manager reviews by name or company. Compare feedback on specific behaviors and follow a manager’s improvement over time.</p>
+      <noscript>Enable JavaScript to search or take the MTS-360 assessment.</noscript>
+    </div>
+  </section>
+</main>
 
 <footer>
+  <nav class="foot" aria-label="Assessment guides"><a href="/rate-a-manager">How to rate a manager</a> · <a href="/self-assessment">Manager self-assessment</a></nav>
   <div class="foot">
     <span>MANAGERS THAT SUCK · EST. 2010 · REBOOTED 2026</span>
     <span class="stamp st-red" style="font-size:.58rem">SUCK MEASURED HERE</span>
@@ -425,7 +439,7 @@ footer{border-top:1.5px solid var(--line);margin-top:40px;background:var(--card)
   <div class="hero-in">
     <div class="eyebrow vt">110-QUESTION MTS-360 · ANONYMOUS · PUBLIC IMPROVEMENT</div>
     <h1 class="vt">Is your <span class="u-red">next boss</span> on file? <span class="u-green">Search them.</span></h1>
-    <p class="sub vt">Anonymous, structured manager reviews — <b>companies named, managers named, reviewers never</b>. Managers see exactly where they suck. Candidates see whether they're fixing it.</p>
+    <p class="sub vt">Search manager reviews by name or company. Compare feedback on specific behaviors and follow a manager’s improvement over time.</p>
     <div class="bigsearch vt" id="bigSearchWrap">
       <svg class="mag" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
       <input id="bigSearch" type="text" placeholder="Try a manager's name or a company…" autocomplete="off" aria-label="Search managers or companies">
