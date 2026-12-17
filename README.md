@@ -1,5 +1,7 @@
 # Managers That Suck — Persistence Package
 
+Created by [Philip Regenie](https://crossformdev.com/about.html#philip-regenie), founder of [Crossform Systems](https://crossformdev.com/work.html).
+
 Flask + Postgres backend, the API-wired SPA, and a one-command Docker stack
 with automatic HTTPS. Reviews persist, scores are computed server-side, and
 reviewer identity is never stored.

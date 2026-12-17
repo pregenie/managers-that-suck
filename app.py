@@ -16,7 +16,7 @@ import re
 import unicodedata
 from datetime import datetime, timedelta
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory, redirect
 
 from models import db, Company, Manager, Assessment, DUPE_WINDOW_DAYS
 from scoring import validate_and_score, blend_rollup, ScoringError
@@ -160,13 +160,36 @@ def create_app():
                    'decays': a.decays_at.strftime('%b %Y').upper()}, 201)
 
     # Public crawler files use real root URLs, separate from hash navigation.
+    @app.before_request
+    def public_alias():
+        if request.method in ('GET', 'HEAD') and not request.path.startswith('/api/') and request.host.split(':')[0] == 'www.managersthatsuck.com':
+            return redirect('https://managersthatsuck.com' + request.full_path.rstrip('?'), code=308)
+
+    @app.after_request
+    def public_host_visibility(response):
+        if response.mimetype == 'text/html' and request.host.split(':')[0] != 'managersthatsuck.com':
+            response.headers['X-Robots-Tag'] = 'noindex, follow'
+        return response
+
     @app.get('/robots.txt')
     def robots():
+        if request.host.split(':')[0] != 'managersthatsuck.com':
+            return app.response_class('User-agent: *\nDisallow: /\n', mimetype='text/plain')
         return send_from_directory(app.static_folder, 'robots.txt', mimetype='text/plain')
 
     @app.get('/sitemap.xml')
     def sitemap():
+        if request.host.split(':')[0] != 'managersthatsuck.com':
+            return '', 404
         return send_from_directory(app.static_folder, 'sitemap.xml', mimetype='application/xml')
+
+    @app.get('/2b5ce27b085dd60de0a28b56d1748385.txt')
+    def indexnow_verification():
+        return send_from_directory(app.static_folder, '2b5ce27b085dd60de0a28b56d1748385.txt', mimetype='text/plain')
+
+    @app.get('/method')
+    def method():
+        return send_from_directory(app.static_folder, 'method.html')
 
     # ---------- SPA ----------
     @app.get('/')
