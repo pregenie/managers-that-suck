@@ -58,6 +58,16 @@ class DiscoveryTests(unittest.TestCase):
                     self.assertIn(f'rel="canonical" href="{self.host}{path}"', guide.text)
                     self.assertNotIn('noindex', guide.headers.get('X-Robots-Tag', ''))
 
+    def test_manager_feedback_examples_precede_review_choices(self):
+        with self.client.get('/rate-a-manager', base_url=self.host) as guide:
+            page = guide.text
+            self.assertEqual(page.count('Manager Feedback Questions and Examples | Managers That Suck'), 3)
+            prompts = page.split('<ul class="feedback-prompts">', 1)[1].split('</ul>', 1)[0]
+            self.assertEqual(prompts.count('<li>'), 3)
+            self.assertLess(page.index('Three manager feedback questions'), page.index('Choose a review'))
+            self.assertIn('href="/method">Read how MTS-360 scores', page)
+            self.assertIn('Check the profile before you submit', page)
+
     def test_public_verification(self):
         key = '2b5ce27b085dd60de0a28b56d1748385'
         with self.client.get('/' + key + '.txt', base_url=self.host) as response:
