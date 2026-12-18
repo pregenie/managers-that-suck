@@ -68,6 +68,19 @@ class DiscoveryTests(unittest.TestCase):
             self.assertIn('href="/method">Read how MTS-360 scores', page)
             self.assertIn('Check the profile before you submit', page)
 
+    def test_public_guide_navigation(self):
+        with self.client.get('/', base_url=self.host) as home:
+            menu = home.text.split('aria-label="Assessment guides">', 1)[1].split('</nav>', 1)[0]
+            for path, label in [('rate-a-manager', 'Rate a Manager'),
+                                ('self-assessment', 'Self-Assessment'),
+                                ('method', 'MTS-360 Method')]:
+                self.assertIn(f'<a href="/{path}">{label}</a>', menu)
+            self.assertIn('property="og:site_name" content="Managers That Suck"', home.text)
+        with self.client.get('/method', base_url=self.host) as guide:
+            self.assertIn('<h1>The MTS-360 Method for Manager Feedback</h1>', guide.text)
+            self.assertIn('href="/rate-a-manager"', guide.text)
+            self.assertIn('href="/self-assessment"', guide.text)
+
     def test_public_verification(self):
         key = '2b5ce27b085dd60de0a28b56d1748385'
         with self.client.get('/' + key + '.txt', base_url=self.host) as response:
